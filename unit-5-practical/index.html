@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Aarav Sharma</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <span class="logo">Aarav.dev</span>
+            <ul class="nav-links">
+                <li><a href="#intro">Home</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="intro" class="hero">
+            <h1>Hi, I'm Aarav Sharma</h1>
+            <p>First-Year B.Tech CSE Student &amp; Aspiring Full-Stack Developer</p>
+        </section>
+
+        <section id="skills" class="section">
+            <h2>Technical Skills</h2>
+            <div class="skills-list">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Git &amp; GitHub</span>
+                <span>C Programming</span>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <h2>My Projects</h2>
+            <div class="project-cards">
+                <div class="card">
+                    <h3>Personal Profile Page</h3>
+                    <p>Semantic HTML5 profile page with structured tables and navigation.</p>
+                </div>
+                <div class="card">
+                    <h3>Product Showcase</h3>
+                    <p>Responsive CSS Grid storefront with hover animations and badges.</p>
+                </div>
+                <div class="card">
+                    <h3>Marks Calculator</h3>
+                    <p>Interactive JavaScript tool with input validation and grade logic.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2>Contact Me</h2>
+            <form id="contactForm">
+                <input type="text" id="senderName" placeholder="Your Name" required>
+                <input type="email" id="senderEmail" placeholder="Your Email" required>
+                <textarea id="senderMsg" rows="4" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+            <p id="formStatus"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Aarav Sharma | Hosted on Netlify / Vercel</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

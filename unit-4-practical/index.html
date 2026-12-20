@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 480px; margin: 30px auto; padding: 20px; background: #f9fafb; }
+        .card { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #ddd; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        button { margin-top: 16px; width: 100%; padding: 10px; background: #2563eb; color: #fff; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+        #result { margin-top: 20px; padding: 15px; border-radius: 6px; display: none; }
+        .success { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; }
+        .error { background: #fef2f2; border: 1px solid #ef4444; color: #991b1b; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Student Marks Calculator</h2>
+        <label for="studentName">Student Name:</label>
+        <input type="text" id="studentName" placeholder="Enter student name">
+
+        <label for="sub1">Subject 1 (Mathematics) [0-100]:</label>
+        <input type="number" id="sub1" min="0" max="100">
+
+        <label for="sub2">Subject 2 (Physics) [0-100]:</label>
+        <input type="number" id="sub2" min="0" max="100">
+
+        <label for="sub3">Subject 3 (Programming in C) [0-100]:</label>
+        <input type="number" id="sub3" min="0" max="100">
+
+        <label for="sub4">Subject 4 (Web Development) [0-100]:</label>
+        <input type="number" id="sub4" min="0" max="100">
+
+        <label for="sub5">Subject 5 (Communication Skills) [0-100]:</label>
+        <input type="number" id="sub5" min="0" max="100">
+
+        <button id="calcBtn">Calculate Result</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateResult() {
+            const name = document.getElementById("studentName").value.trim();
+            const marks = [
+                Number(document.getElementById("sub1").value),
+                Number(document.getElementById("sub2").value),
+                Number(document.getElementById("sub3").value),
+                Number(document.getElementById("sub4").value),
+                Number(document.getElementById("sub5").value)
+            ];
+            const inputsEmpty = ["sub1", "sub2", "sub3", "sub4", "sub5"].some(
+                id => document.getElementById(id).value.trim() === ""
+            );
+
+            const resultDiv = document.getElementById("result");
+            resultDiv.style.display = "block";
+
+            if (!name || inputsEmpty) {
+                resultDiv.className = "error";
+                resultDiv.innerHTML = "Please enter the student name and all five subject marks.";
+                return;
+            }
+
+            if (marks.some(m => isNaN(m) || m < 0 || m > 100)) {
+                resultDiv.className = "error";
+                resultDiv.innerHTML = "Invalid input: All marks must be between 0 and 100.";
+                return;
+            }
+
+            const total = marks.reduce((sum, val) => sum + val, 0);
+            const percentage = (total / 500) * 100;
+            let grade = "";
+
+            if (percentage >= 90) grade = "A+";
+            else if (percentage >= 80) grade = "A";
+            else if (percentage >= 70) grade = "B";
+            else if (percentage >= 60) grade = "C";
+            else if (percentage >= 50) grade = "D";
+            else grade = "F (Fail)";
+
+            resultDiv.className = "success";
+            resultDiv.innerHTML = `
+                <h3>Result Summary</h3>
+                <p><strong>Student Name:</strong> ${name}</p>
+                <p><strong>Total Marks:</strong> ${total} / 500</p>
+                <p><strong>Percentage:</strong> ${percentage.toFixed(2)}%</p>
+                <p><strong>Grade:</strong> ${grade}</p>
+            `;
+        }
+
+        document.getElementById("calcBtn").addEventListener("click", calculateResult);
+    </script>
+</body>
+</html>
