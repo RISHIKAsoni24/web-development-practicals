@@ -3,95 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Marks Calculator</title>
+    <title>Academic Grade &amp; SGPA Analyzer — Rishika Soni</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 480px; margin: 30px auto; padding: 20px; background: #f9fafb; }
-        .card { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #ddd; }
-        label { display: block; margin-top: 10px; font-weight: bold; }
-        input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
-        button { margin-top: 16px; width: 100%; padding: 10px; background: #2563eb; color: #fff; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
-        button:hover { background: #1d4ed8; }
-        #result { margin-top: 20px; padding: 15px; border-radius: 6px; display: none; }
-        .success { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; }
-        .error { background: #fef2f2; border: 1px solid #ef4444; color: #991b1b; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #050811;
+            color: #f8fafc;
+            padding: 2.5rem 1rem;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 55%);
+        }
+        .wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(14px);
+            border-radius: 16px;
+            padding: 2.2rem;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        h1 {
+            font-size: 1.7rem;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle { color: #94a3b8; font-size: 0.92rem; margin-bottom: 1.6rem; }
+        .grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .full { grid-column: 1 / -1; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #cbd5e1; }
+        input {
+            width: 100%;
+            padding: 0.7rem 0.85rem;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 8px;
+            background: #090d1a;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:hover { border-color: rgba(56, 189, 248, 0.5); }
+        input:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+        .btn-group { display: flex; gap: 0.9rem; margin-top: 1.5rem; }
+        button {
+            flex: 1;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        #calcBtn {
+            background: linear-gradient(90deg, #0284c7, #4f46e5);
+            color: #fff;
+        }
+        #calcBtn:hover { filter: brightness(1.15); box-shadow: 0 8px 24px rgba(56, 189, 248, 0.3); transform: translateY(-2px); }
+        #resetBtn { background: #1e293b; color: #cbd5e1; flex: 0.4; border: 1px solid rgba(148, 163, 184, 0.2); }
+        #resetBtn:hover { background: #334155; color: #fff; }
+        #output { margin-top: 1.8rem; display: none; }
+        .alert-error { background: rgba(225, 29, 72, 0.15); border-left: 4px solid #f43f5e; color: #fda4af; padding: 1rem; border-radius: 8px; font-weight: 600; }
+        .report-card { background: #090d1a; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px; padding: 1.5rem; }
+        .report-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(148, 163, 184, 0.15); padding-bottom: 0.9rem; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.6rem; }
+        .grade-pill { padding: 0.35rem 0.95rem; border-radius: 999px; font-weight: 800; font-size: 0.9rem; color: #fff; }
+        .progress-bg { width: 100%; height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 0.8rem 0 1.2rem; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width 0.5s ease; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { padding: 0.65rem; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.12); }
+        th { color: #38bdf8; }
+        @media (max-width: 540px) { .grid-inputs { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h2>Student Marks Calculator</h2>
-        <label for="studentName">Student Name:</label>
-        <input type="text" id="studentName" placeholder="Enter student name">
+    <div class="wrapper">
+        <h1>Academic Grade &amp; SGPA Analyzer</h1>
+        <p class="subtitle">Dark-Mode Result Engine &bull; Engineered by Rishika Soni</p>
 
-        <label for="sub1">Subject 1 (Mathematics) [0-100]:</label>
-        <input type="number" id="sub1" min="0" max="100">
+        <form id="marksForm" novalidate>
+            <div class="grid-inputs">
+                <div class="full">
+                    <label for="studentName">Student Full Name</label>
+                    <input type="text" id="studentName" value="Rishika Soni" placeholder="Enter student name">
+                </div>
+                <div>
+                    <label for="sub0">Engineering Mathematics (0–100)</label>
+                    <input type="number" id="sub0" min="0" max="100" placeholder="e.g. 92">
+                </div>
+                <div>
+                    <label for="sub1">Applied Physics (0–100)</label>
+                    <input type="number" id="sub1" min="0" max="100" placeholder="e.g. 88">
+                </div>
+                <div>
+                    <label for="sub2">Programming in C (0–100)</label>
+                    <input type="number" id="sub2" min="0" max="100" placeholder="e.g. 95">
+                </div>
+                <div>
+                    <label for="sub3">Web Development (0–100)</label>
+                    <input type="number" id="sub3" min="0" max="100" placeholder="e.g. 97">
+                </div>
+                <div class="full">
+                    <label for="sub4">Professional Communication (0–100)</label>
+                    <input type="number" id="sub4" min="0" max="100" placeholder="e.g. 91">
+                </div>
+            </div>
 
-        <label for="sub2">Subject 2 (Physics) [0-100]:</label>
-        <input type="number" id="sub2" min="0" max="100">
+            <div class="btn-group">
+                <button type="submit" id="calcBtn">Analyze Performance</button>
+                <button type="button" id="resetBtn">Reset</button>
+            </div>
+        </form>
 
-        <label for="sub3">Subject 3 (Programming in C) [0-100]:</label>
-        <input type="number" id="sub3" min="0" max="100">
-
-        <label for="sub4">Subject 4 (Web Development) [0-100]:</label>
-        <input type="number" id="sub4" min="0" max="100">
-
-        <label for="sub5">Subject 5 (Communication Skills) [0-100]:</label>
-        <input type="number" id="sub5" min="0" max="100">
-
-        <button id="calcBtn">Calculate Result</button>
-        <div id="result"></div>
+        <div id="output" aria-live="polite"></div>
     </div>
 
     <script>
-        function calculateResult() {
-            const name = document.getElementById("studentName").value.trim();
-            const marks = [
-                Number(document.getElementById("sub1").value),
-                Number(document.getElementById("sub2").value),
-                Number(document.getElementById("sub3").value),
-                Number(document.getElementById("sub4").value),
-                Number(document.getElementById("sub5").value)
-            ];
-            const inputsEmpty = ["sub1", "sub2", "sub3", "sub4", "sub5"].some(
-                id => document.getElementById(id).value.trim() === ""
-            );
+        const subjects = [
+            "Engineering Mathematics",
+            "Applied Physics",
+            "Programming in C",
+            "Web Development",
+            "Professional Communication"
+        ];
 
-            const resultDiv = document.getElementById("result");
-            resultDiv.style.display = "block";
-
-            if (!name || inputsEmpty) {
-                resultDiv.className = "error";
-                resultDiv.innerHTML = "Please enter the student name and all five subject marks.";
-                return;
-            }
-
-            if (marks.some(m => isNaN(m) || m < 0 || m > 100)) {
-                resultDiv.className = "error";
-                resultDiv.innerHTML = "Invalid input: All marks must be between 0 and 100.";
-                return;
-            }
-
-            const total = marks.reduce((sum, val) => sum + val, 0);
-            const percentage = (total / 500) * 100;
-            let grade = "";
-
-            if (percentage >= 90) grade = "A+";
-            else if (percentage >= 80) grade = "A";
-            else if (percentage >= 70) grade = "B";
-            else if (percentage >= 60) grade = "C";
-            else if (percentage >= 50) grade = "D";
-            else grade = "F (Fail)";
-
-            resultDiv.className = "success";
-            resultDiv.innerHTML = `
-                <h3>Result Summary</h3>
-                <p><strong>Student Name:</strong> ${name}</p>
-                <p><strong>Total Marks:</strong> ${total} / 500</p>
-                <p><strong>Percentage:</strong> ${percentage.toFixed(2)}%</p>
-                <p><strong>Grade:</strong> ${grade}</p>
-            `;
+        function evaluateGrade(pct, anyFail) {
+            if (anyFail || pct < 40) return { label: "F (Fail)", color: "#e11d48" };
+            if (pct >= 90) return { label: "O (Outstanding)", color: "#059669" };
+            if (pct >= 80) return { label: "A+ (Excellent)", color: "#0284c7" };
+            if (pct >= 70) return { label: "A (Very Good)", color: "#4f46e5" };
+            if (pct >= 60) return { label: "B (Good)", color: "#d97706" };
+            return { label: "C (Pass)", color: "#64748b" };
         }
 
-        document.getElementById("calcBtn").addEventListener("click", calculateResult);
+        document.getElementById("marksForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const output = document.getElementById("output");
+            output.style.display = "block";
+
+            const name = document.getElementById("studentName").value.trim();
+            if (!name) {
+                output.innerHTML = `<div class="alert-error">Validation Error: Student name cannot be empty.</div>`;
+                return;
+            }
+
+            const scores = [];
+            for (let i = 0; i < subjects.length; i++) {
+                const raw = document.getElementById(`sub${i}`).value.trim();
+                const val = Number(raw);
+                if (raw === "" || isNaN(val) || val < 0 || val > 100) {
+                    output.innerHTML = `<div class="alert-error">Validation Error: Enter valid marks (0–100) for ${subjects[i]}.</div>`;
+                    return;
+                }
+                scores.push(val);
+            }
+
+            const total = scores.reduce((a, b) => a + b, 0);
+            const pct = (total / 500) * 100;
+            const sgpa = (pct / 9.5) > 10 ? "10.00" : (pct / 9.5).toFixed(2);
+            const anyFail = scores.some(s => s < 35);
+            const { label, color } = evaluateGrade(pct, anyFail);
+
+            const rows = subjects.map((sub, i) => {
+                const pass = scores[i] >= 35;
+                return `<tr><td>${sub}</td><td><strong>${scores[i]}</strong> / 100</td><td style="color:${pass ? '#34d399' : '#fb7185'}">${pass ? 'PASS' : 'FAIL'}</td></tr>`;
+            }).join("");
+
+            output.innerHTML = `
+                <div class="report-card">
+                    <div class="report-header">
+                        <div>
+                            <h3>${name}</h3>
+                            <small style="color:#94a3b8;">Total: <strong>${total}/500</strong> &bull; Percentage: <strong>${pct.toFixed(2)}%</strong> &bull; Est. SGPA: <strong>${sgpa}</strong></small>
+                        </div>
+                        <span class="grade-pill" style="background:${color};">${label}</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" style="width:${pct}%;"></div></div>
+                    <table>
+                        <thead><tr><th>Subject</th><th>Score</th><th>Status</th></tr></thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </div>
+            `;
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", function () {
+            document.getElementById("marksForm").reset();
+            const output = document.getElementById("output");
+            output.style.display = "none";
+            output.innerHTML = "";
+        });
     </script>
 </body>
 </html>

@@ -3,87 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Profile - Student</title>
+    <title>Rishika Soni — Developer &amp; Academic Profile</title>
+    <style>
+        :root {
+            --bg: #050811;
+            --surface: rgba(15, 23, 42, 0.72);
+            --border: rgba(148, 163, 184, 0.14);
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .cursor-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(600px circle at var(--x, 50%) var(--y, 30%), rgba(56, 189, 248, 0.12), transparent 60%);
+        }
+        header, main, footer { position: relative; z-index: 1; }
+        header {
+            text-align: center;
+            padding: 3.5rem 1.5rem 2.5rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.45), transparent);
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent);
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
+        header h1 {
+            font-size: 2.6rem;
+            background: linear-gradient(90deg, #fff, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        header p { color: var(--muted); margin-top: 0.4rem; }
+        nav { margin-top: 1.5rem; display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.45rem 1.1rem;
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+        nav a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.2);
+        }
+        main { max-width: 980px; margin: 2.5rem auto; padding: 0 1.25rem; display: grid; gap: 1.8rem; }
+        section {
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+        section:hover { border-color: rgba(56, 189, 248, 0.4); }
+        h2 { color: var(--accent); font-size: 1.3rem; margin-bottom: 1.2rem; letter-spacing: 0.4px; }
+        .bio-wrap { display: flex; align-items: center; gap: 1.8rem; flex-wrap: wrap; }
+        .avatar-ring {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            flex-shrink: 0;
+        }
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.9rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { color: var(--accent-2); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px; }
+        tbody tr { transition: background 0.2s ease; }
+        tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+        .chips { display: flex; flex-wrap: wrap; gap: 0.7rem; list-style: none; }
+        .chips li {
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            background: rgba(129, 140, 248, 0.12);
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            color: #c7d2fe;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .chips li:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; list-style: none; }
+        .links-grid a {
+            display: block;
+            padding: 1rem;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+        .links-grid a:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.15);
+            transform: translateY(-3px);
+        }
+        .links-grid span { display: block; font-size: 0.8rem; color: var(--accent); margin-top: 0.2rem; }
+        footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); }
+    </style>
 </head>
 <body>
+    <div class="cursor-glow" id="glow"></div>
+
     <header>
-        <h1>Aarav Sharma</h1>
-        <p>B.Tech CSE First Semester Student | Rungta International Skills University</p>
-        <nav>
-            <a href="#intro">Introduction</a> |
-            <a href="#education">Education</a> |
-            <a href="#interests">Interests</a> |
-            <a href="#contact">Contact</a>
+        <div class="status-pill"><span class="dot"></span> B.Tech CSE &bull; RISU Bhilai</div>
+        <h1>Rishika Soni</h1>
+        <p>Aspiring Software Engineer &amp; Front-End Architect</p>
+        <nav aria-label="Primary Navigation">
+            <a href="#profile">Profile</a>
+            <a href="#academics">Academics</a>
+            <a href="#skills">Focus Areas</a>
+            <a href="#connect">Connect</a>
         </nav>
     </header>
 
     <main>
-        <section id="intro">
-            <h2>Introduction</h2>
-            <img src="https://placeholder.com" alt="Profile picture of Aarav Sharma" width="150" height="150">
-            <p>Hello! I am a first-year Computer Science student passionate about web development, problem-solving, and learning new technologies.</p>
+        <section id="profile">
+            <h2>01. Executive Profile</h2>
+            <div class="bio-wrap">
+                <div class="avatar-ring" role="img" aria-label="Rishika Soni Monogram">
+                    <div class="avatar-inner">RS</div>
+                </div>
+                <div>
+                    <p>Hello, I'm <strong>Rishika Soni</strong>, a Computer Science &amp; Engineering undergraduate at <strong>Rungta International Skills University, Bhilai</strong>. I specialize in crafting dark-mode interfaces, semantic web architectures, and interactive JavaScript applications with an emphasis on performance and user experience.</p>
+                </div>
+            </div>
         </section>
 
-        <section id="education">
-            <h2>Educational Qualifications</h2>
-            <table border="1" cellpadding="8" cellspacing="0">
+        <section id="academics">
+            <h2>02. Academic Trajectory</h2>
+            <table>
                 <thead>
                     <tr>
-                        <th>Qualification</th>
-                        <th>Institution</th>
-                        <th>Board / University</th>
-                        <th>Year</th>
-                        <th>Percentage / CGPA</th>
+                        <th scope="col">Qualification</th>
+                        <th scope="col">Institution</th>
+                        <th scope="col">Board / University</th>
+                        <th scope="col">Year</th>
+                        <th scope="col">Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>B.Tech in CSE</td>
+                        <td><strong>B.Tech in Computer Science</strong></td>
                         <td>Rungta International Skills University, Bhilai</td>
                         <td>RISU</td>
-                        <td>2026 - Present</td>
-                        <td>Pursuing</td>
+                        <td>2026 – 2030</td>
+                        <td>Semester I (Active)</td>
                     </tr>
                     <tr>
-                        <td>Class XII (Senior Secondary)</td>
-                        <td>Delhi Public School</td>
+                        <td><strong>Senior Secondary (Class XII)</strong></td>
+                        <td>Higher Secondary School, Bhilai</td>
                         <td>CBSE</td>
                         <td>2026</td>
-                        <td>88.5%</td>
+                        <td>Completed</td>
                     </tr>
                     <tr>
-                        <td>Class X (Secondary)</td>
-                        <td>Delhi Public School</td>
+                        <td><strong>Secondary School (Class X)</strong></td>
+                        <td>Higher Secondary School, Bhilai</td>
                         <td>CBSE</td>
                         <td>2024</td>
-                        <td>91.0%</td>
+                        <td>Completed</td>
                     </tr>
                 </tbody>
             </table>
         </section>
 
-        <section id="interests">
-            <h2>Interests &amp; Hobbies</h2>
-            <ul>
-                <li>Web Designing (HTML, CSS, JavaScript)</li>
-                <li>Competitive Programming</li>
-                <li>Reading Tech Blogs &amp; Gaming</li>
+        <section id="skills">
+            <h2>03. Technical Domains</h2>
+            <ul class="chips">
+                <li>Semantic HTML5</li>
+                <li>Modern CSS3 &amp; Glassmorphism</li>
+                <li>ES6+ JavaScript</li>
+                <li>Responsive Grid Systems</li>
+                <li>Git &amp; GitHub Workflows</li>
+                <li>Problem Solving in C</li>
             </ul>
         </section>
 
-        <section id="contact">
-            <h2>Useful Links &amp; Contact</h2>
-            <p>Check out my coding profiles and resources:</p>
-            <ul>
-                <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                <li><a href="https://mozilla.org" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
-                <li>Email me: <a href="mailto:student@example.com">student@example.com</a></li>
+        <section id="connect">
+            <h2>04. Direct Channels</h2>
+            <ul class="links-grid">
+                <li><a href="mailto:rishika2.4soni@gmail.com">Direct Email<span>rishika2.4soni@gmail.com</span></a></li>
+                <li><a href="https://github.com/RISHIKASoni24" target="_blank" rel="noopener noreferrer">GitHub Repositories<span>github.com/RISHIKASoni24</span></a></li>
+                <li><a href="https://mozilla.org" target="_blank" rel="noopener noreferrer">MDN Web Docs<span>Web Standards Reference</span></a></li>
             </ul>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Aarav Sharma. All rights reserved.</p>
-    </footer>
-</body>
-</html>

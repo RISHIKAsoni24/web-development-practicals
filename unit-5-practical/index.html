@@ -3,71 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Aarav Sharma</title>
+    <title>Rishika Soni — Creative Developer Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <span class="logo">Aarav.dev</span>
+    <div class="cursor-spotlight" id="cursorSpotlight"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <header class="navbar">
+        <a href="#home" class="brand">Rishika<span>.dev</span></a>
+        <nav aria-label="Primary Navigation">
             <ul class="nav-links">
-                <li><a href="#intro">Home</a></li>
-                <li><a href="#skills">Skills</a></li>
+                <li><a href="#home">About</a></li>
+                <li><a href="#skills">Stack</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
+        <a href="mailto:rishika2.4soni@gmail.com" class="nav-cta">Hire / Connect</a>
     </header>
 
     <main>
-        <section id="intro" class="hero">
-            <h1>Hi, I'm Aarav Sharma</h1>
-            <p>First-Year B.Tech CSE Student &amp; Aspiring Full-Stack Developer</p>
+        <section id="home" class="hero">
+            <div class="hero-badge"><span class="pulse"></span> B.Tech CSE &bull; RISU Bhilai</div>
+            <h1>Crafting Dark, Interactive <br><span class="gradient-text">Web Experiences.</span></h1>
+            <p>I'm <strong>Rishika Soni</strong> — a front-end developer &amp; CSE undergraduate building responsive interfaces, semantic architectures, and dynamic JavaScript applications.</p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn primary">View Practicals</a>
+                <a href="https://github.com/RISHIKASoni24" target="_blank" rel="noopener noreferrer" class="btn secondary">GitHub Profile</a>
+            </div>
         </section>
 
         <section id="skills" class="section">
-            <h2>Technical Skills</h2>
-            <div class="skills-list">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>JavaScript</span>
-                <span>Git &amp; GitHub</span>
-                <span>C Programming</span>
+            <h2>Technical Arsenal</h2>
+            <div class="skills-grid">
+                <div class="spotlight-card">
+                    <h3>HTML5 Architecture</h3>
+                    <p>Semantic landmarks, accessible ARIA roles, structured tables, and SEO metadata.</p>
+                </div>
+                <div class="spotlight-card">
+                    <h3>Modern CSS3 &amp; UI</h3>
+                    <p>CSS Grid, Flexbox, glassmorphism, custom properties, and fluid responsive media queries.</p>
+                </div>
+                <div class="spotlight-card">
+                    <h3>JavaScript (ES6+)</h3>
+                    <p>Interactive DOM engineering, cursor tracking, live filtering, and client-side validation.</p>
+                </div>
+                <div class="spotlight-card">
+                    <h3>Git &amp; Cloud Deploy</h3>
+                    <p>Version control with GitHub and automated static deployment on Netlify &amp; Vercel.</p>
+                </div>
             </div>
         </section>
 
         <section id="projects" class="section">
-            <h2>My Projects</h2>
-            <div class="project-cards">
-                <div class="card">
-                    <h3>Personal Profile Page</h3>
-                    <p>Semantic HTML5 profile page with structured tables and navigation.</p>
+            <div class="section-head">
+                <h2>Featured Web Practicals</h2>
+                <div class="filter-bar" role="group" aria-label="Filter projects by technology">
+                    <button class="filter-btn active" data-filter="all">All (4)</button>
+                    <button class="filter-btn" data-filter="html-css">HTML &amp; CSS</button>
+                    <button class="filter-btn" data-filter="javascript">JavaScript</button>
                 </div>
-                <div class="card">
-                    <h3>Product Showcase</h3>
-                    <p>Responsive CSS Grid storefront with hover animations and badges.</p>
-                </div>
-                <div class="card">
-                    <h3>Marks Calculator</h3>
-                    <p>Interactive JavaScript tool with input validation and grade logic.</p>
-                </div>
+            </div>
+
+            <div class="projects-grid">
+                <article class="spotlight-card project-card" data-category="html-css">
+                    <span class="tag">Unit 01 &bull; HTML5</span>
+                    <h3>Dark Academic Profile</h3>
+                    <p>Semantic personal webpage featuring a cursor spotlight, qualification matrix, and developer links.</p>
+                </article>
+
+                <article class="spotlight-card project-card" data-category="html-css">
+                    <span class="tag">Unit 02 &bull; Multimedia</span>
+                    <h3>VYOM 2026 Fest Portal</h3>
+                    <p>Cyber-cultural event hub with vector arena cards, HTML5 audio player, and instant pass claims.</p>
+                </article>
+
+                <article class="spotlight-card project-card" data-category="html-css">
+                    <span class="tag">Unit 03 &bull; CSS Grid</span>
+                    <h3>TechVault Obsidian Store</h3>
+                    <p>4-column responsive product showcase with cursor-glow borders, sale badges, and hover lift.</p>
+                </article>
+
+                <article class="spotlight-card project-card" data-category="javascript">
+                    <span class="tag">Unit 04 &bull; JavaScript</span>
+                    <h3>Grade &amp; SGPA Analyzer</h3>
+                    <p>Interactive marks calculator with subject-level pass/fail audits, SGPA estimation, and progress bars.</p>
+                </article>
             </div>
         </section>
 
         <section id="contact" class="section">
-            <h2>Contact Me</h2>
-            <form id="contactForm">
-                <input type="text" id="senderName" placeholder="Your Name" required>
-                <input type="email" id="senderEmail" placeholder="Your Email" required>
-                <textarea id="senderMsg" rows="4" placeholder="Your Message" required></textarea>
-                <button type="submit">Send Message</button>
+            <h2>Initiate Contact</h2>
+            <p class="contact-sub">Direct Inbox: <a href="mailto:rishika2.4soni@gmail.com">rishika2.4soni@gmail.com</a></p>
+            <form id="contactForm" class="spotlight-card" novalidate>
+                <div class="form-row">
+                    <input type="text" id="senderName" placeholder="Your Name" required>
+                    <input type="email" id="senderEmail" placeholder="Your Email Address" required>
+                </div>
+                <textarea id="senderMsg" rows="4" placeholder="Write your message for Rishika..." required></textarea>
+                <button type="submit" class="btn primary">Transmit Message</button>
+                <p id="formFeedback" aria-live="polite"></p>
             </form>
-            <p id="formStatus"></p>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Aarav Sharma | Hosted on Netlify / Vercel</p>
+        <p>&copy; 2026 Rishika Soni (<a href="mailto:rishika2.4soni@gmail.com">rishika2.4soni@gmail.com</a>) &bull; Deployed via Netlify / Vercel</p>
     </footer>
 
     <script src="js/script.js"></script>
